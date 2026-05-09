@@ -1,0 +1,68 @@
+const elementImageOverrides = {
+  H: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778273888/periodic-table/ChatGPT_Image_May_9_2026_01_11_14_AM_obcqiw.png",
+  He: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778273744/periodic-table/ChatGPT_Image_May_9_2026_01_21_54_AM_bwx1uf.png",
+  Li: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778274008/periodic-table/lithium_f48wgc.png",
+  Be: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778273000/periodic-table/ChatGPT_Image_May_9_2026_01_38_07_AM_qkovk3.png",
+  B: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778272821/periodic-table/ChatGPT_Image_May_9_2026_01_59_49_AM_kt7vwq.png",
+  C: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778272712/periodic-table/ChatGPT_Image_May_9_2026_02_07_57_AM_pzydmw.png",
+  O: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778274377/periodic-table/ChatGPT_Image_May_9_2026_02_35_57_AM_mkfe1m.png",
+  N: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778274233/periodic-table/ChatGPT_Image_May_9_2026_02_33_37_AM_sosbr5.png",
+  F: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778274575/periodic-table/ChatGPT_Image_May_9_2026_02_39_13_AM_hvxtf9.png",
+  Ne: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778274885/periodic-table/ChatGPT_Image_May_9_2026_02_44_26_AM_mu1b1z.png",
+  Na: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318740/periodic-table/ChatGPT_Image_May_9_2026_02_51_11_AM_vqaksf.png",
+  Mg: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318655/periodic-table/ChatGPT_Image_May_9_2026_02_53_05_AM_pdhpdn.png",
+  Al: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318522/periodic-table/ChatGPT_Image_May_9_2026_02_55_00_AM_ldxqpk.png",
+  Si: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318427/periodic-table/ChatGPT_Image_May_9_2026_02_57_28_AM_sqx1oi.png",
+  P: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318297/periodic-table/ChatGPT_Image_May_9_2026_03_02_11_AM_x2paze.png",
+  S: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318185/periodic-table/ChatGPT_Image_May_9_2026_03_05_49_AM_nvp1jb.png",
+  Cl: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318082/periodic-table/ChatGPT_Image_May_9_2026_03_33_38_AM_rcfdjy.png",
+  Ar: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778317962/periodic-table/ChatGPT_Image_May_9_2026_03_42_22_AM_xwdail.png",
+  K: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778317714/periodic-table/ChatGPT_Image_May_9_2026_03_44_22_AM_opl7nq.png",
+  Ca: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778317581/periodic-table/ChatGPT_Image_May_9_2026_12_31_31_PM_ryjyxn.png",
+  Sc: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778317437/ChatGPT_Image_May_9_2026_12_46_01_PM_sjnjpq.png",
+  Ti: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778317320/ChatGPT_Image_May_9_2026_12_47_34_PM_x1lamo.png",
+  V: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778316970/ChatGPT_Image_May_9_2026_12_49_25_PM_szlgab.png",
+  Cr: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778316844/ChatGPT_Image_May_9_2026_12_53_48_PM_dzzqey.png",
+  Mn: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778316717/ChatGPT_Image_May_9_2026_01_01_03_PM_j8d8wg.png",
+  Fe: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778316526/ChatGPT_Image_May_9_2026_01_07_20_PM_dtwgvm.png",
+  Co: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778318895/ChatGPT_Image_May_9_2026_01_15_21_PM_k4ri03.png",
+  Ni: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319026/ChatGPT_Image_May_9_2026_02_11_38_PM_dnpure.png",
+  Cu: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319108/ChatGPT_Image_May_9_2026_03_01_22_PM_zhn9ej.png",
+  Zn: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319192/ChatGPT_Image_May_9_2026_03_02_41_PM_u9eycp.png",
+  Ga: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319302/ChatGPT_Image_May_9_2026_03_04_32_PM_zqhanh.png",
+  Ge: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319411/ChatGPT_Image_May_9_2026_03_06_18_PM_ybwy6m.png",
+  As: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319527/ChatGPT_Image_May_9_2026_03_08_04_PM_oxa8wk.png",
+  Se: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319624/ChatGPT_Image_May_9_2026_03_09_41_PM_kgiu6o.png",
+  Br: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778319767/ChatGPT_Image_May_9_2026_03_11_50_PM_le6kqu.png",
+  Kr: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778320242/ChatGPT_Image_May_9_2026_03_19_48_PM_hhlffj.png",
+  Rb: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778320465/ChatGPT_Image_May_9_2026_03_23_33_PM_gyhdgn.png",
+  Sr: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778320570/ChatGPT_Image_May_9_2026_03_25_09_PM_m1qgpj.png",
+  Y: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778320740/ChatGPT_Image_May_9_2026_03_27_50_PM_fkd8bq.png",
+  Zr: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778320923/ChatGPT_Image_May_9_2026_03_30_58_PM_rkzfp1.png",
+  Nb: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778321237/ChatGPT_Image_May_9_2026_03_34_43_PM_uixywo.png",
+  Mo: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778321667/ChatGPT_Image_May_9_2026_03_39_46_PM_nnxwis.png",
+  Tc: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778321698/ChatGPT_Image_May_9_2026_03_43_35_PM_gqqmxq.png",
+  Ru: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322080/ChatGPT_Image_May_9_2026_03_50_48_PM_v6hlt6.png",
+  Rh: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322168/ChatGPT_Image_May_9_2026_03_52_09_PM_yckvuq.png",
+  Pd: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322354/ChatGPT_Image_May_9_2026_03_54_11_PM_ldxixl.png",
+  Ag: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322364/ChatGPT_Image_May_9_2026_03_55_33_PM_ztuvdi.png",
+  Cd: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322706/ChatGPT_Image_May_9_2026_03_57_52_PM_cbrdql.png",
+  In: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322690/ChatGPT_Image_May_9_2026_03_59_03_PM_h24hmu.png",
+  Sn: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322704/ChatGPT_Image_May_9_2026_04_00_29_PM_ji8d7b.png",
+  Sb: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778322760/ChatGPT_Image_May_9_2026_04_02_04_PM_tvomyv.png",
+  Te: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778323041/ChatGPT_Image_May_9_2026_04_05_49_PM_euhbrq.png",
+  I: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778323037/ChatGPT_Image_May_9_2026_04_06_55_PM_a06smb.png",
+  Xe: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778323513/ChatGPT_Image_May_9_2026_04_14_38_PM_yacxib.png",
+  Cs: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778323573/ChatGPT_Image_May_9_2026_04_16_00_PM_whkleh.png",
+  Ba: "https://res.cloudinary.com/dus0z80ae/image/upload/e_improve,e_sharpen/v1778323777/ChatGPT_Image_May_9_2026_04_19_10_PM_l6lyrz.png",
+};
+
+export function getElementImage(symbol, name, width = 900, height = 900) {
+  const override = elementImageOverrides[symbol];
+  if (override) {
+    return override.replace(/w=\d+&h=\d+/, `w=${width}&h=${height}`);
+  }
+
+  const query = encodeURIComponent(`${name},chemistry,element`);
+  return `https://source.unsplash.com/featured/${width}x${height}?${query}`;
+}
