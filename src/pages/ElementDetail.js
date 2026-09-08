@@ -2,28 +2,103 @@ import { useParams, Link } from "react-router-dom";
 import { elements } from "../data/elements";
 import { getElementImage } from "../data/elementImages";
 import { useExtractColors } from "react-extract-colors";
+import { useEffect } from "react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  NoSymbolIcon,
+} from "@heroicons/react/24/outline";
+import { HomeIcon } from "@heroicons/react/24/solid";
+import { WithPanels } from "../components/Tabs";
+import { Paper } from "@mui/material";
+import DidYouKnowCard from "../components/Facts";
+import BottomInfoBar from "../components/RarityCard";
 
-const categoryPalettes = {
-  "Alkali metal":
-    "linear-gradient(135deg, rgba(171, 85, 255, 0.28), rgba(67, 16, 147, 0.5))",
-  "Alkaline earth metal":
-    "linear-gradient(135deg, rgba(0, 201, 156, 0.28), rgba(10, 54, 48, 0.5))",
-  "Transition metal":
-    "linear-gradient(135deg, rgba(53, 153, 235, 0.28), rgba(9, 34, 78, 0.52))",
-  "Post-transition metal":
-    "linear-gradient(135deg, rgba(255, 140, 68, 0.28), rgba(90, 35, 12, 0.52))",
-  Metalloid:
-    "linear-gradient(135deg, rgba(192, 76, 241, 0.28), rgba(63, 13, 96, 0.52))",
-  Nonmetal:
-    "linear-gradient(135deg, rgba(95, 206, 255, 0.28), rgba(11, 35, 58, 0.52))",
-  "Noble gas":
-    "linear-gradient(135deg, rgba(255, 100, 200, 0.28), rgba(62, 13, 54, 0.52))",
-  Halogen:
-    "linear-gradient(135deg, rgba(255, 125, 218, 0.28), rgba(58, 15, 61, 0.52))",
-  Lanthanoid:
-    "linear-gradient(135deg, rgba(255, 203, 92, 0.28), rgba(95, 70, 17, 0.52))",
-  Actinoid:
-    "linear-gradient(135deg, rgba(255, 120, 112, 0.28), rgba(68, 12, 20, 0.52))",
+import { Gem, TrendingUp, Quote } from "lucide-react";
+import { Divider } from "@mui/material";
+
+const BottomInfoBarTemp = () => {
+  return (
+    <div className="w-full mt-6 ">
+      {/* FACT CARD */}
+
+      {/* Glow */}
+      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-transparent pointer-events-none" />
+
+      <div>
+        <div className="flex items-center gap-2 text-cyan-400 text-sm font-semibold tracking-wide uppercase">
+          <Gem size={16} />
+          Rarity & Value
+        </div>
+        <div className="relative overflow-hidden rounded-3xl border border-cyan-500/20 bg-[#08111f] p-3 shadow-[0_0_30px_rgba(0,200,255,0.12)]">
+          {/* Glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-transparent to-transparent pointer-events-none" />
+
+          <div className="relative">
+            {/* Header */}
+
+            {/* Content */}
+            <div className="mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              {/* Left */}
+              <div>
+                <p className="text-gray-400 text-sm">Rarity</p>
+
+                <h2 className="text-white text-3xl font-bold mt-1">
+                  Very Rare
+                </h2>
+
+                {/* Progress Bars */}
+                <div className="flex gap-1 mt-4">
+                  {[1, 2, 3, 4, 5, 6].map((item) => (
+                    <div
+                      key={item}
+                      className={`h-2 w-10 rounded-full ${
+                        item <= 5
+                          ? "bg-gradient-to-r from-yellow-400 to-green-400"
+                          : "bg-gray-700"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div className="hidden lg:block w-px h-24 bg-white/10" />
+
+              {/* Right */}
+              <div className="flex-1">
+                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <TrendingUp size={15} />
+                  Approx. Price (2024)
+                </div>
+
+                <h2 className="text-white text-3xl font-bold mt-2">
+                  $32 – $38
+                  <span className="text-lg text-gray-400 font-medium">
+                    {" "}
+                    / gram
+                  </span>
+                </h2>
+
+                {/* Fake Graph */}
+                <div className="mt-5 h-16 flex items-end gap-1">
+                  {[20, 30, 28, 40, 35, 55, 48, 60, 58, 72].map(
+                    (height, index) => (
+                      <div
+                        key={index}
+                        style={{ height }}
+                        className="flex-1 rounded-full bg-gradient-to-t from-cyan-500 to-cyan-300 opacity-80"
+                      />
+                    ),
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 function ElementDetail() {
@@ -64,80 +139,109 @@ function ElementDetail() {
     height: "auto",
   };
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [element]);
+
   return (
-    <main
-      className="page"
-      style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
-    >
+    <>
       <section
         className="element-detail"
-        style={{ ...detailStyle, height: "auto" }}
-      >
-        <div className="detail-banner">
-          <img src={imageUrl} alt={element.name} />
-          {/* <div className="detail-banner-overlay" />
-          <div className="detail-banner-copy">
-            <span className="element-category">{element.category}</span>
-            <div className="detail-banner-title">
-              <h2>{element.name}</h2>
-              <span className="element-symbol-banner">{element.symbol}</span>
-            </div>
-            <div className="detail-banner-meta">
-              <span className="element-badge">#{element.atomicNumber}</span>
-              <span className="detail-badge-text">{element.electronConfiguration}</span>
-            </div>
-          </div> */}
-        </div>
-
-        <div className="detail-body">
-          <div className="detail-grid">
-            <div className="detail-card detail-card-strong">
-              <h3>Key properties</h3>
-              <div className="property-grid">
-                <div className="property-item">
-                  <span className="property-label">Atomic Mass</span>
-                  <span className="property-value">{element.atomicMass}</span>
-                </div>
-                <div className="property-item">
-                  <span className="property-label">Group</span>
-                  <span className="property-value">{element.group}</span>
-                </div>
-                <div className="property-item">
-                  <span className="property-label">Period</span>
-                  <span className="property-value">{element.period}</span>
-                </div>
-                <div className="property-item">
-                  <span className="property-label">Classification</span>
-                  <span className="property-value">{element.category}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="detail-card">
-              <strong>About {element.name}</strong>
-              <p>{element.summary}</p>
-            </div>
-
-            <div className="detail-card">
-              <strong>Electron shell</strong>
-              <p>{element.electronConfiguration}</p>
-            </div>
-          </div>
-
-          <Link className="back-button" to="/">
-            Back to Periodic Table
-          </Link>
-        </div>
-      </section>
-      <section
-        className="element-detail element-sidebar"
         style={{
+          width: "100%",
+          marginBottom: "0.5rem",
+          position: "relative",
+          textAlign: "center",
+          display: "inline-flex",
           ...detailStyle,
         }}
       >
-        bjhbjkbjkbjkbjbib
+        <Link
+          className="nav-button font-normal"
+          to={
+            element.atomicNumber === 1
+              ? "#"
+              : `/element/${element.atomicNumber - 1}`
+          }
+          style={{
+            width: "30%",
+            justifyContent: "flex-start",
+            alignItems: "center",
+          }}
+        >
+          {element.atomicNumber === 1 ? (
+            <>
+              <NoSymbolIcon className="w-5 h-5" />
+              No Previous Element
+            </>
+          ) : (
+            <>
+              <ChevronLeftIcon className="w-5 h-5" /> Previous Element
+            </>
+          )}
+        </Link>
+        <Link
+          className="nav-button font-normal"
+          to="/"
+          style={{
+            width: "40%",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <HomeIcon className="w-5 h-5" /> Back to Periodic Table
+        </Link>
+        <Link
+          className="nav-button font-normal"
+          to={
+            element.atomicNumber === 118
+              ? "#"
+              : `/element/${element.atomicNumber + 1}`
+          }
+          style={{
+            width: "30%",
+            justifyContent: "flex-end",
+            alignItems: "flex-end",
+          }}
+        >
+          {element.atomicNumber === 118 ? (
+            <>
+              <NoSymbolIcon className="w-5 h-5" />
+              No Next Element
+            </>
+          ) : (
+            <>
+              Next Element
+              <ChevronRightIcon className="w-5 h-5" />
+            </>
+          )}
+        </Link>
       </section>
-    </main>
+      <main className="page element-detail-page">
+        <section
+          className="element-detail"
+          style={{ ...detailStyle, height: "auto" }}
+        >
+          <div className="detail-banner">
+            <img src={imageUrl} alt={element.name} draggable={false} />
+          </div>
+          <WithPanels element={element} />
+
+          <div className="">
+            <BottomInfoBar element={element} />
+          </div>
+        </section>
+        <section
+          className="element-detail element-sidebar flex flex-col gap-6 justify-between"
+          style={{
+            ...detailStyle,
+          }}
+        >
+          <DidYouKnowCard />
+          <BottomInfoBarTemp />
+        </section>
+      </main>
+    </>
   );
 }
 
